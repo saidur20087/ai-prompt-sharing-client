@@ -4,9 +4,9 @@ import { usePathname } from 'next/navigation'; // পাথ চেক করা�
 import { User, BookOpen, Bookmark, MessageSquare, PlusCircle, LayoutDashboard, Users, CreditCard, AlertCircle } from 'lucide-react';
 
 export default function Sidebar({ user, role }) {
-  const pathname = usePathname(); // বর্তমান পেজ পাথ চেক করার জন্য
+  const pathname = usePathname(); 
 
-  // রোলকে বড় হাতের অক্ষরে নিশ্চিত করুন যাতে ভুল না হয়
+  
   const currentRole = role?.toUpperCase() || 'USER';
 
   const menuConfig = {
