@@ -15,9 +15,22 @@ let tokenCache = { value: null, exp: 0 };
 export const clearToken = () => (tokenCache = { value: null, exp: 0 });
 
 function tokenExpiry(token) {
+  if (typeof token !== "string" || !token) {
+    return Date.now() + 5 * 60 * 1000;
+  }
+
   try {
-    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
-    return payload.exp * 1000;
+    const parts = token.split(".");
+    if (parts.length < 2) {
+      return Date.now() + 5 * 60 * 1000;
+    }
+
+    const payload = JSON.parse(
+      atob(parts[1].replace(/-/g, "+").replace(/_/g, "/"))
+    );
+    return typeof payload?.exp === "number"
+      ? payload.exp * 1000
+      : Date.now() + 5 * 60 * 1000;
   } catch {
     return Date.now() + 5 * 60 * 1000;
   }

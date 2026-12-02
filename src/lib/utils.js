@@ -3,8 +3,18 @@ export function formatDate(value) {
   return new Date(value).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
 }
 
-export const initials = (name = "") =>
-  name.split(" ").filter(Boolean).slice(0, 2).map((p) => p[0]?.toUpperCase()).join("") || "U";
+export const initials = (name = "") => {
+  const safeName = typeof name === "string" ? name : "";
+  return (
+    safeName
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((p) => p[0]?.toUpperCase())
+      .join("") || "U"
+  );
+};
 
 // only allow in-app paths (stops open-redirect through ?redirect=)
 export const safePath = (p, fallback = "/") =>

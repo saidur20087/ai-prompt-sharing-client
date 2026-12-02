@@ -45,12 +45,19 @@ export default function PromptForm({ initial, onSubmit, submitLabel = "Submit fo
   };
 
   const submit = (e) => {
-    e.preventDefault();
-    onSubmit({
-      ...f,
-      tags: f.tags.split(",").map((t) => t.trim()).filter(Boolean),
-    });
-  };
+  e.preventDefault();
+
+  const normalizedTags = Array.isArray(f?.tags)
+    ? f.tags.map((t) => String(t).trim()).filter(Boolean)
+    : typeof f?.tags === "string"
+      ? f.tags.split(",").map((t) => t.trim()).filter(Boolean)
+      : [];
+
+  onSubmit({
+    ...f,
+    tags: normalizedTags,
+  });
+};
 
   return (
     <form onSubmit={submit} className="card space-y-5 p-5 sm:p-8">
